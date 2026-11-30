@@ -463,7 +463,8 @@ Instagram and Pixiv photo posts, and Tumblr photos, native videos and YouTube/Vi
 - **Video:** YouTube (watch, youtu.be and Shorts links), Vimeo, Tumblr (native video, YouTube
   and Vimeo embeds, and a native video followed by a YouTube embed), Reddit (native video
   and external Imgur/Streamable link posts), X (including
-  an animated GIF), Instagram posts, Reels (including profile and share links) and video carousels, TikTok, Bluesky, an Imgur
+  an animated GIF), Instagram posts, Reels (including profile and share links) and video carousels, TikTok, Facebook (Reel, Watch,
+  share and `fb.watch` links), Bluesky, an Imgur
   GIFV, PeerTube, Dailymotion, a Twitch clip and a direct WebM file.
 - **Photos and galleries:** Instagram (including share links) and TikTok photo posts (with and without a
   soundtrack), Reddit image posts, galleries (explicit, comments, mobile share and
