@@ -75,7 +75,8 @@ VIMEO_LOGIN_WALL = re.compile(r"\[vimeo\] (?P<id>[0-9]+): The web client only wo
 BLOCK_OBSERVATIONS = {"NetworkBlocked", "AuthenticationRequired"}
 # "Please sign in" is the 1.3.0 regression signature, not a runner-block pattern.
 # CI reports this case without gating; local runs still check it for that regression.
-LOCAL_ONLY_CASES = {"youtube-shorts-sign-in-fallback"}
+# fb.watch hit "Too many redirects" on a GitHub runner but plays on a device.
+LOCAL_ONLY_CASES = {"youtube-shorts-sign-in-fallback", "facebook-fb-watch"}
 
 
 @dataclass

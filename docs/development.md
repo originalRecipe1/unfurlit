@@ -463,7 +463,8 @@ Instagram and Pixiv photo posts, and Tumblr photos, native videos and YouTube/Vi
 - **Video:** YouTube (watch, youtu.be and Shorts links), Vimeo, Tumblr (native video, YouTube
   and Vimeo embeds, and a native video followed by a YouTube embed), Reddit (native video
   and external Imgur/Streamable link posts), X (including
-  an animated GIF), Instagram posts, Reels (including profile and share links) and video carousels, TikTok, Bluesky, an Imgur
+  an animated GIF), Instagram posts, Reels (including profile and share links) and video carousels, TikTok, Facebook (Reel, Watch,
+  share and `fb.watch` links), Bluesky, an Imgur
   GIFV, PeerTube, Dailymotion, a Twitch clip and a direct WebM file.
 - **Photos and galleries:** Instagram (including share links) and TikTok photo posts (with and without a
   soundtrack), Reddit image posts, galleries (explicit, comments, mobile share and
@@ -516,10 +517,12 @@ selected case, grouped by media type, to the workflow's job summary. It reports
   the same video: some runner addresses get 401 from the player route, while the
   unlisted fixture plays from a residential connection. The app keeps reporting
   that case as `AuthenticationRequired`, since a 401 alone does not prove a block.
-- **LOCAL-ONLY** applies to `youtube-shorts-sign-in-fallback` only when the report
-  runs with `--runner`, as it does in the workflow. Its actual outcome is always
-  reported and never fails the runner job, whether it passes or fails. Without
-  `--runner`, this case is judged normally: "Please sign in" still fails the report.
+- **LOCAL-ONLY** applies to `youtube-shorts-sign-in-fallback` and `facebook-fb-watch`
+  only when the report runs with `--runner`, as it does in the workflow. The actual
+  outcome is always reported and never fails the runner job, whether it passes or
+  fails. Without `--runner`, these cases are judged normally: "Please sign in" still
+  fails the report. `facebook-fb-watch` hit "Too many redirects" on a GitHub runner
+  but plays on a device.
   This regression case, and YouTube coverage in general, depend on the local
   pre-release run: runner results cannot establish that YouTube works.
 - **KNOWN** requires an exact recorded failure signature in the report script;

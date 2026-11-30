@@ -83,6 +83,7 @@ SMOKE = [
     Case("youtube-shorts", "https://www.youtube.com/shorts/18NGQq7p3LY", "video", sound=True),
     Case("instagram-reel", "https://www.instagram.com/reel/Chunk8-jurw/", "video", sound=False),  # video-only formats
     Case("tiktok-video", "https://www.tiktok.com/@hankgreen1/video/7047596209028074758", "video"),
+    Case("facebook-share-reel", "https://www.facebook.com/share/r/19j22Et8sQ/", "video"),
     Case("x-mixed-media", "https://x.com/carrotsprout_/status/1577924293023133696", "gallery", count=2),
     Case("vimeo-video", "https://vimeo.com/108650530", "video", sound=True),
     Case("non-media-page", "https://example.com/", "error", expect="No viewable media found"),
