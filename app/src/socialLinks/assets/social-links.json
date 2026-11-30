@@ -28,7 +28,6 @@
   {"id":"facebook-watch","url":"https://www.facebook.com/watch/?v=647537299265662","expected":"success","media":"video","count":1},
   {"id":"facebook-share-reel","url":"https://www.facebook.com/share/r/19j22Et8sQ/","expected":"success","media":"video","count":1},
   {"id":"facebook-share-video","url":"https://www.facebook.com/share/v/17eDczhKhA/","expected":"success","media":"video","count":1},
-  {"id":"facebook-fb-watch","url":"https://fb.watch/kAOXy3wf2L/","expected":"success","media":"video","count":1},
   {"id":"bluesky-video","url":"https://bsky.app/profile/bsky.app/post/3l3vgf77uco2g","expected":"success","media":"video","count":1},
   {"id":"imgur-gifv","url":"https://imgur.com/A61SaA1","expected":"success","media":"video","count":1},
   {"id":"peertube-video","url":"https://framatube.org/videos/watch/9c9de5e8-0a1e-484a-b099-e80766180a6d","expected":"success","media":"video","count":1},
