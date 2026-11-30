@@ -97,7 +97,7 @@ The [compatibility table](../README.md#compatibility) lists which sites and medi
 types the latest baseline covers.
 
 TikTok, Instagram, Tumblr and Pixiv photo posts use Unfurlit's own extractors (TikTok including
-the post's soundtrack). A Tumblr post with an embedded YouTube or Vimeo video opens
+the post's soundtrack), as do Bandcamp tracks, which play as the 128 kbit/s MP3 stream of the track page. A Tumblr post with an embedded YouTube or Vimeo video opens
 that video the same way as its YouTube or Vimeo link, in post order alongside any
 Tumblr photos or videos; History keeps the Tumblr link. Embeds from other sites, such
 as Instagram or Spotify, are left to the general engines as before. Photos and galleries on other sites use the bundled

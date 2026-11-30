@@ -457,7 +457,7 @@ The **Live social links** workflow runs weekly and on manual dispatch, using the
 same source-built extractor as release APKs. It exercises
 `YtDlpMediaExtractor` on Android, including URL preflight, the bundled yt-dlp and
 gallery-dl engines and JSON normalization, with native page-data adapters for TikTok,
-Instagram and Pixiv photo posts, and Tumblr photos, native videos and YouTube/Vimeo embeds. The cases in
+Instagram and Pixiv photo posts, Bandcamp tracks, and Tumblr photos, native videos and YouTube/Vimeo embeds. The cases in
 `app/src/socialLinks/assets/social-links.json` are grouped by media type:
 
 - **Video:** YouTube (watch, youtu.be and Shorts links), Vimeo, Tumblr (native video, YouTube
@@ -744,6 +744,15 @@ original fails for any reason other than cancellation (an HTTP error, undecodabl
 data, a dropped connection), the viewer loads the fallback once with the same
 Referer. If that also fails, the usual image error appears. Other extractors set no
 fallback. History thumbnails still use the first page's original.
+
+Bandcamp tracks on `<artist>.bandcamp.com/track/<slug>` read the track page's own
+player data (`data-tralbum`) through the shared page loader and play its `mp3-128`
+stream. Since early November 2026 Bandcamp answers the bundled Python runtime with a
+"Client Challenge" page; yt-dlp then retries with browser impersonation, which needs
+`curl_cffi`, and fails with "no impersonate target is available". The app's HTTP
+client is not challenged. A track without a public stream reports `MediaUnavailable`.
+Albums and artists on custom domains keep the engine route. The live case is
+`bandcamp-track`.
 
 Requests use the same public-only DNS, safe redirects, cancellable 20-second
 network timeout and 4 MiB decompressed-response limit as the other native adapters.

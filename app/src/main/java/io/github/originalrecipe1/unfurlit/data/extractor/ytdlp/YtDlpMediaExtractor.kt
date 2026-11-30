@@ -1,5 +1,7 @@
 package io.github.originalrecipe1.unfurlit.data.extractor.ytdlp
 
+import io.github.originalrecipe1.unfurlit.data.extractor.bandcamp.BandcampTrackExtractor
+import io.github.originalrecipe1.unfurlit.data.extractor.bandcamp.BandcampTrackParser
 import io.github.originalrecipe1.unfurlit.data.extractor.gallerydl.GalleryDlJsonParser
 import io.github.originalrecipe1.unfurlit.data.extractor.gallerydl.GalleryDlRunner
 import io.github.originalrecipe1.unfurlit.data.extractor.pixiv.PixivArtworkExtractor
@@ -117,6 +119,9 @@ class YtDlpMediaExtractor(
             }
             TikTokPhotoParser.canonicalPage(extractionUrl)?.let { pageUrl ->
                 return TikTokPhotoExtractor().extract(url, pageUrl)
+            }
+            BandcampTrackParser.canonicalPage(extractionUrl)?.let { pageUrl ->
+                return BandcampTrackExtractor().extract(url, pageUrl)
             }
             InstagramPhotoParser.canonicalPage(extractionUrl)?.let { pageUrl ->
                 InstagramPhotoExtractor().extract(url, pageUrl)?.let { return it }
