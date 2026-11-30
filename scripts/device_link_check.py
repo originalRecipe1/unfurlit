@@ -83,12 +83,22 @@ SMOKE = [
     Case("youtube-shorts", "https://www.youtube.com/shorts/18NGQq7p3LY", "video", sound=True),
     Case("instagram-reel", "https://www.instagram.com/reel/Chunk8-jurw/", "video", sound=False),  # video-only formats
     Case("tiktok-video", "https://www.tiktok.com/@hankgreen1/video/7047596209028074758", "video"),
-    Case("facebook-share-reel", "https://www.facebook.com/share/r/19j22Et8sQ/", "video"),
     Case("x-mixed-media", "https://x.com/carrotsprout_/status/1577924293023133696", "gallery", count=2),
     Case("vimeo-video", "https://vimeo.com/108650530", "video", sound=True),
     Case("non-media-page", "https://example.com/", "error", expect="No viewable media found"),
 ]
-CASES = REDDIT + SMOKE
+FACEBOOK = [
+    Case("facebook-reel", "https://www.facebook.com/reel/1195289147628387", "video"),
+    Case("facebook-watch", "https://www.facebook.com/watch/?v=647537299265662", "video"),
+    Case("facebook-share-reel", "https://www.facebook.com/share/r/19j22Et8sQ/", "video"),
+    Case("facebook-share-video", "https://www.facebook.com/share/v/17eDczhKhA/", "video"),
+    Case("facebook-fb-watch", "https://fb.watch/kAOXy3wf2L/", "video"),
+]
+# An audio track drives the same media session as a video.
+AUDIO = [
+    Case("bandcamp-track", "https://benprunty.bandcamp.com/track/lanius-battle", "video", sound=True),
+]
+CASES = REDDIT + SMOKE + FACEBOOK + AUDIO
 
 
 @dataclass

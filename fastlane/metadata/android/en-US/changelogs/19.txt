@@ -1,0 +1,4 @@
+Facebook Reels and videos open in Unfurlit, including share links and fb.watch. Turn them on under Open links in Unfurlit to open tapped links directly.
+Bandcamp tracks open again.
+TikTok share links with a non-numeric video ID open.
+Update the media extractor to yt-dlp 2026.11.23.
