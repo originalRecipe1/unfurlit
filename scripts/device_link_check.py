@@ -50,7 +50,7 @@ NODE = re.compile(r"<node [^>]*>")
 ATTR = re.compile(r'([\w-]+)="([^"]*)"')
 BOUNDS = re.compile(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]")
 SESSION = re.compile(
-    rf"package={re.escape(PACKAGE)}\b.*?state=PlaybackState \{{state=(\d+), position=(-?\d+)", re.S
+    rf"package={re.escape(PACKAGE)}\b.*?state=PlaybackState \{{state=(?:[A-Z_]+\()?(\d+)\)?, position=(-?\d+)", re.S
 )
 STATE_PLAYING = 3
 STATE_PAUSED = 2
@@ -167,7 +167,8 @@ class Device:
         return (int(m.group(1)), int(m.group(2))) if m else None
 
     def uid(self) -> str:
-        m = re.search(r"userId=(\d+)", self.shell("dumpsys", "package", PACKAGE))
+        # Newer Android prints appId= where older releases print userId=.
+        m = re.search(r"\b(?:userId|appId)=(\d+)", self.shell("dumpsys", "package", PACKAGE))
         return m.group(1) if m else ""
 
     def audio_started(self, uid: str) -> bool:
