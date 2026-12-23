@@ -5,6 +5,7 @@
 - [Python runtime storage](python-runtime-storage.md) — retained dependencies, runtime trimming, and before/after measurements.
 - [Social-link baseline](social-link-baseline.md) — dated compatibility and playback checks.
 - [Release automation and F-Droid](automation-and-fdroid.md) — versions, signing, F-Droid auto-updates from release tags, and publication status.
+- [1.5.1 device test](releases/1.5.1-phone-test.md) — extractor and toolchain update, YouTube start time, F-Droid build check: release checklist and results.
 - [1.5.0 device test](releases/1.5.0-phone-test.md) — Facebook links, the Bandcamp track adapter and TikTok share links: release checklist and results.
 - [1.4.5 phone test](releases/1.4.5-phone-test.md) — Reddit adapter and yt-dlp 2026.10.26 release checklist, awaiting owner results.
 - [Reddit adapter device checks](releases/reddit-adapter-phone-test.md) — debug-app extraction and media-byte evidence for the adapter.
