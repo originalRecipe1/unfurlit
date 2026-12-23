@@ -109,7 +109,8 @@ jobs:
           ./scripts/build_yt_dlp_from_source.sh
           source_file="$PWD/build/yt-dlp-source/yt-dlp"
           source_sha="$(sha256sum "$source_file" | awk '{ print $1 }')"
-          ./gradlew --no-daemon :buildSrc:test testReleaseUnitTest lintRelease assembleRelease \
+          # Android Gradle Plugin 9 creates unit test tasks for the debug build type only.
+          ./gradlew --no-daemon :buildSrc:test testDebugUnitTest lintRelease assembleRelease \
             -Punfurlit.ytdlp.file="$source_file" \
             -Punfurlit.ytdlp.sha256="$source_sha"
 
