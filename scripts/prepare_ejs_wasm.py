@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replace native Rollup only in an exported EJS build tree, retaining all other pins."""
+"""Replace native esbuild only in an exported EJS build tree, retaining all other pins."""
 
 import argparse
 from copy import deepcopy
@@ -7,37 +7,37 @@ import json
 from pathlib import Path
 
 
-WASM_ROLLUP = {
-    "name": "@rollup/wasm-node",
-    "version": "4.52.5",
-    "resolved": "https://registry.npmjs.org/@rollup/wasm-node/-/wasm-node-4.52.5.tgz",
-    "integrity": "sha512-ldY4tEzSMBHNwB8TfRpi7RRRjjyfKlwjdebw5pS1lu0xaY3g4RDc6ople2wEYulVOKVeH7ZJwRx0iw4pGtjMHg==",
+WASM_ESBUILD = {
+    "name": "esbuild-wasm",
+    "version": "0.28.2",
+    "resolved": "https://registry.npmjs.org/esbuild-wasm/-/esbuild-wasm-0.28.2.tgz",
+    "integrity": "sha512-GccVwhv3mmOUVQHCQm2Ox/rby8n/EqUwvZxE6Pjfikrq/lWw9g9WX/u9EykWnpot3Ko6j426DgQdea2xWKIAQA==",
     "dev": True,
     "license": "MIT",
-    "dependencies": {"@types/estree": "1.0.8"},
-    "bin": {"rollup": "dist/bin/rollup"},
-    "engines": {"node": ">=18.0.0", "npm": ">=8.0.0"},
-    "optionalDependencies": {"fsevents": "~2.3.2"},
+    "bin": {"esbuild": "bin/esbuild"},
+    "engines": {"node": ">=18"},
 }
 
 
 def wasm_manifests(manifest: dict, lock: dict) -> tuple[dict, dict]:
-    version = WASM_ROLLUP["version"]
-    native = lock["packages"]["node_modules/rollup"]
-    if (manifest["devDependencies"]["rollup"] != version or native["version"] != version
-            or lock["packages"][""]["devDependencies"]["rollup"] != version):
-        raise ValueError("Rollup version changed; review and update the matching WASM version and integrity pin")
-    if native["dependencies"] != WASM_ROLLUP["dependencies"]:
-        raise ValueError("Rollup dependencies changed; review the WASM lockfile replacement")
+    version = WASM_ESBUILD["version"]
+    native = lock["packages"].get("node_modules/esbuild")
+    if native is None or "esbuild" not in manifest.get("devDependencies", {}):
+        raise ValueError("EJS no longer bundles with esbuild; review its build before updating")
+    if (manifest["devDependencies"]["esbuild"] != version or native["version"] != version
+            or lock["packages"][""]["devDependencies"]["esbuild"] != version):
+        raise ValueError("esbuild version changed; review and update the matching WASM version and integrity pin")
+    if native.get("dependencies"):
+        raise ValueError("esbuild dependencies changed; review the WASM lockfile replacement")
     manifest, lock = deepcopy(manifest), deepcopy(lock)
-    alias = f"npm:@rollup/wasm-node@{version}"
-    # A direct dependency alias also satisfies the plugins' Rollup peers. npm 9
-    # rejects this alias in an `overrides` entry with "Invalid comparator".
-    manifest["devDependencies"]["rollup"] = alias
-    lock["packages"][""]["devDependencies"]["rollup"] = alias
-    lock["packages"]["node_modules/rollup"] = deepcopy(WASM_ROLLUP)
+    alias = f"npm:esbuild-wasm@{version}"
+    # A direct dependency alias keeps the package importable and runnable as
+    # "esbuild". npm 9 rejects this alias in an `overrides` entry with "Invalid comparator".
+    manifest["devDependencies"]["esbuild"] = alias
+    lock["packages"][""]["devDependencies"]["esbuild"] = alias
+    lock["packages"]["node_modules/esbuild"] = deepcopy(WASM_ESBUILD)
     for name in list(lock["packages"]):
-        if name.startswith("node_modules/@rollup/rollup-"):
+        if name.startswith("node_modules/@esbuild/"):
             del lock["packages"][name]
     return manifest, lock
 

@@ -12,7 +12,7 @@ prepare = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(prepare)
 
 
-class WasmRollupTest(unittest.TestCase):
+class WasmEsbuildTest(unittest.TestCase):
     def setUp(self):
         source = ROOT / "third_party/yt-dlp-ejs"
         self.manifest = json.loads((source / "package.json").read_text())
@@ -23,27 +23,33 @@ class WasmRollupTest(unittest.TestCase):
         manifest, lock = prepare.wasm_manifests(self.manifest, self.lock)
         self.assertEqual(original_manifest, self.manifest)
         self.assertEqual(original_lock, self.lock)
-        self.assertEqual("npm:@rollup/wasm-node@4.52.5", manifest["devDependencies"]["rollup"])
+        self.assertEqual("npm:esbuild-wasm@0.28.2", manifest["devDependencies"]["esbuild"])
         self.assertEqual(original_manifest.get("overrides"), manifest.get("overrides"))
-        self.assertEqual(prepare.WASM_ROLLUP, lock["packages"]["node_modules/rollup"])
+        self.assertEqual(prepare.WASM_ESBUILD, lock["packages"]["node_modules/esbuild"])
         for name, package in original_lock["packages"].items():
-            if name.startswith("node_modules/@rollup/rollup-"):
+            if name.startswith("node_modules/@esbuild/"):
                 self.assertNotIn(name, lock["packages"])
-            elif name not in ("", "node_modules/rollup"):
+            elif name not in ("", "node_modules/esbuild"):
                 self.assertEqual(package, lock["packages"][name], name)
         self.assertEqual(original_manifest["dependencies"], manifest["dependencies"])
 
-    def test_upstream_rollup_update_requires_a_matching_reviewed_wasm_pin(self):
+    def test_upstream_esbuild_update_requires_a_matching_reviewed_wasm_pin(self):
         for change in ("manifest", "root lock", "package lock"):
             manifest, lock = deepcopy(self.manifest), deepcopy(self.lock)
             if change == "manifest":
-                manifest["devDependencies"]["rollup"] = "4.53.0"
+                manifest["devDependencies"]["esbuild"] = "0.29.0"
             elif change == "root lock":
-                lock["packages"][""]["devDependencies"]["rollup"] = "4.53.0"
+                lock["packages"][""]["devDependencies"]["esbuild"] = "0.29.0"
             else:
-                lock["packages"]["node_modules/rollup"]["version"] = "4.53.0"
+                lock["packages"]["node_modules/esbuild"]["version"] = "0.29.0"
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, "version changed"):
                 prepare.wasm_manifests(manifest, lock)
+
+    def test_a_different_bundler_is_reported_instead_of_crashing(self):
+        manifest, lock = deepcopy(self.manifest), deepcopy(self.lock)
+        del lock["packages"]["node_modules/esbuild"]
+        with self.assertRaisesRegex(ValueError, "no longer bundles with esbuild"):
+            prepare.wasm_manifests(manifest, lock)
 
     def test_git_checkout_is_rejected_before_any_files_are_changed(self):
         with tempfile.TemporaryDirectory() as name:

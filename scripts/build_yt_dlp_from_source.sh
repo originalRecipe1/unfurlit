@@ -51,12 +51,20 @@ git -C "$source_dir" archive --format=tar HEAD | tar -xf - -C "$build_dir"
 # yt-dlp target omits it, even though the official release includes it.
 mkdir -p "$ejs_build_dir"
 git -C "$ejs_source_dir" archive --format=tar HEAD | tar -xf - -C "$ejs_build_dir"
-# Substitute the same Rollup version's integrity-pinned WASM package in this
+# Substitute the same esbuild version's integrity-pinned WASM package in this
 # exported copy only. Keep the submodule and every other locked dependency intact.
-# Optional fsevents contains a native macOS binary and is not needed to bundle.
+# The optional packages are native binaries (esbuild, oxfmt, oxlint) and are not
+# needed to bundle.
 python3 "$script_dir/prepare_ejs_wasm.py" "$ejs_build_dir"
 npm --prefix "$ejs_build_dir" ci --omit=optional --ignore-scripts --no-audit --no-fund
-npm --prefix "$ejs_build_dir" run bundle
+# EJS's own bundle step, run directly: its npm script calls `python`, which some
+# builders lack. Dependencies are already installed from the lockfile above, and
+# the bundler is the WASM esbuild from this tree, never one found on PATH.
+(
+  cd "$ejs_build_dir"
+  EJS_BUILD_SKIP_INSTALL=1 EJS_BUILD_BUNDLER="$ejs_build_dir/node_modules/.bin/esbuild" \
+    python3 hatch_build.py
+)
 cp -R "$ejs_build_dir/yt_dlp_ejs" "$build_dir/yt_dlp_ejs"
 printf "__version__ = version = '%s'\n" "$ejs_version" > "$build_dir/yt_dlp_ejs/_version.py"
 cp "$ejs_build_dir/dist/yt.solver.core.min.js" "$build_dir/yt_dlp_ejs/yt/solver/core.min.js"

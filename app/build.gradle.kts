@@ -147,7 +147,7 @@ abstract class PreparePinnedGalleryDl @Inject constructor(private val exec: Exec
 }
 
 val ytDlpEngineVersion = libs.versions.ytDlpEngine.get()
-val ytDlpReleaseSha256 = "e8665ed64d6b9172773e812f891fb707a0cb1ee8d9ef4fc1acb00cabee4c5256"
+val ytDlpReleaseSha256 = "64dc23fcd1838b1c085d20b4e60c63add7d8847f93348f58f28dc91ddf9a07cf"
 // Retain old property aliases for existing local/F-Droid build setups.
 val localYtDlpPath = providers.gradleProperty("unfurlit.ytdlp.file")
     .orElse(providers.gradleProperty("peek.ytdlp.file")).orNull
@@ -210,8 +210,8 @@ android {
         applicationId = "io.github.originalrecipe1.unfurlit"
         minSdk = 24
         targetSdk = 36
-        versionCode = 19
-        versionName = "1.5.0"
+        versionCode = 20
+        versionName = "1.5.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField(

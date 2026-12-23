@@ -14,10 +14,10 @@ by `releaseRuntimeClasspath` and the components bundled by youtubedl-android
 | Apache Commons IO | 2.5 (transitive) | Apache-2.0 |
 | JetBrains annotations and JSpecify | transitive | Apache-2.0 |
 | youtubedl-android | 0.18.1 | GPL-3.0 |
-| yt-dlp | 2026.11.23 | Unlicense |
-| yt-dlp-ejs, bundled YouTube JavaScript challenge solver | 0.8.0 | Unlicense |
+| yt-dlp | 2026.12.12 | Unlicense |
+| yt-dlp-ejs, bundled YouTube JavaScript challenge solver | 0.9.0 | Unlicense |
 | astring, bundled in the EJS solver | 1.9.0 | MIT |
-| meriyah, bundled in the EJS solver | 6.1.4 | ISC |
+| meriyah, bundled in the EJS solver | 7.4.2 | ISC |
 | CPython runtime embedded by youtubedl-android | 3.12 | Python-2.0 / PSF-2.0 |
 | QuickJS runtime embedded by youtubedl-android | bundled native runtime | MIT |
 | PyCryptodome embedded in the Python runtime | 3.23.0 | BSD-2-Clause and public-domain portions |
