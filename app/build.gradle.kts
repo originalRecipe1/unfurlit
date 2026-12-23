@@ -333,6 +333,16 @@ kotlin {
     }
 }
 
+// OkHttp 5's Android artifact reads its public suffix list from app assets, which JVM
+// unit tests don't have ("Unable to load PublicSuffixDatabase.list resource"). The
+// unit tests run OkHttp's JVM artifact instead; the APK is unaffected.
+configurations.matching { it.name.endsWith("UnitTestRuntimeClasspath") }.configureEach {
+    resolutionStrategy.dependencySubstitution {
+        substitute(module("com.squareup.okhttp3:okhttp-android"))
+            .using(module("com.squareup.okhttp3:okhttp-jvm:${libs.versions.okhttp.get()}"))
+    }
+}
+
 dependencies {
     implementation(libs.androidx.paging.runtime)
     implementation(libs.androidx.paging.compose)
