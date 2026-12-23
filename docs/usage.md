@@ -68,6 +68,9 @@ to use Unfurlit's anonymous session adapter; some posts remain blocked (see belo
 If a site's own app is installed, it may keep opening that site's links, and
 Settings may not let Unfurlit take them. Turn that site's links off under
 **Open by default** in the site app's settings, then turn them on for Unfurlit.
+If Settings still won't let you add the site, uninstall or disable the site's app
+first. The same steps are in the app: **Open links in Unfurlit → Links still open
+somewhere else?**
 
 On Android 11 and earlier, Android asks which app to use. Choose Unfurlit; tap
 **Always** to stop the question for that site.
@@ -85,11 +88,15 @@ On some Samsung phones, hidden Meta system apps can hold
 Instagram and Facebook links even when those apps aren't installed (reported on a
 Galaxy S24 FE):
 
-1. Open **Settings → Apps**, tap **Filter and sort** and turn on **Show
+1. If Instagram or Facebook is installed, uninstall or disable it first.
+2. Open **Settings → Apps**, tap **Filter and sort** and turn on **Show
    system apps**.
-2. Open **Meta App Installer**, then **Meta App Manager**, and turn off
+3. Open **Meta App Installer**, then **Meta App Manager**, and turn off
    **Open supported links** for each.
-3. Turn the links on for Unfurlit as described above.
+4. Turn the links on for Unfurlit as described above.
+
+If a site you turned on is off again later, another app has taken its links
+back. Repeat the steps for that app, then add the site again.
 
 ## Sites and access
 

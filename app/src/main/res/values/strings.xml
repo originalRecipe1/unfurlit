@@ -17,6 +17,15 @@
     <string name="open_links_off">Not turned on yet</string>
     <string name="action_open_settings">Open settings</string>
     <string name="open_settings_failed">Couldn’t open Settings.</string>
+    <string name="link_issues_entry">Links still open somewhere else?</string>
+    <string name="link_issues_title">If links open somewhere else</string>
+    <string name="link_issues_other_app_title">Another app has the links</string>
+    <string name="link_issues_other_app_body">A site’s own app, or an app that came with your device, can keep that site’s links. In Settings, open that app and turn off opening supported links, then add the site for Unfurlit again. If the site still can’t be added, uninstall or disable that app first.</string>
+    <string name="link_issues_samsung_meta_title">Samsung: hidden Meta apps</string>
+    <string name="link_issues_samsung_meta_body">Instagram and Facebook links can also be held by Meta App Installer and Meta App Manager. Uninstall or disable Instagram and Facebook first. Then, in Settings → Apps, use Filter and sort to show system apps and turn off Open supported links for both Meta apps.</string>
+    <string name="link_issues_removed_title">A site you added is gone again</string>
+    <string name="link_issues_removed_body">Another app has taken that site’s links back. Turn off opening supported links for that app first, then add the site again.</string>
+    <string name="link_issues_more_help">More help</string>
 
     <string name="action_open">Open</string>
     <string name="action_paste">Paste</string>
