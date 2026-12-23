@@ -7,12 +7,13 @@ Build, test, and understand Unfurlit. For using the app, see the [user guide](us
 Requirements:
 
 - JDK 21 for the Gradle runtime (the app still targets Java 17 bytecode)
-- Android SDK 36
+- Android SDK 37.1 (the build installs it if the SDK licenses are accepted)
 - a 64-bit ARM device running Android 7.0+, or an emulator (see the CI build option below)
 - Git, Python 3, Make, Zip, Node.js 22 and npm only when building the extractor from source
 
 The repository pins the Gradle daemon to Java 21 in
-`gradle/gradle-daemon-jvm.properties`. Gradle 8.14.5 cannot run on Java 25.
+`gradle/gradle-daemon-jvm.properties`. The pin dates from Gradle 8.14, which
+could not run on Java 25; it has not been re-evaluated for Gradle 9.9.
 In Android Studio, leave **Gradle JDK** set to **GRADLE_LOCAL_JAVA_HOME** and
 make sure the resolved JDK is version 21. For command-line builds, install a
 discoverable JDK 21 or set `JAVA_HOME` to one before invoking the wrapper.
