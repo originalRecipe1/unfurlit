@@ -84,7 +84,9 @@ fun VideoPlayer(
             prepare()
         }
     }
-    var controlsVisible by remember(video, autoShowControls) { mutableStateOf(autoShowControls) }
+    // Follows the PlayerView controller. It starts hidden: an autoplaying video never
+    // shows the controller, so the visibility listener alone would never report it.
+    var controlsVisible by remember(video) { mutableStateOf(false) }
     var playbackFailed by remember(player) { mutableStateOf(false) }
     var viewReported by remember(video) { mutableStateOf(false) }
     var displayAspectRatio by remember(video) { mutableStateOf<Float?>(null) }
@@ -202,6 +204,9 @@ fun VideoPlayer(
                 it.useController = !inPictureInPicture
                 // Clear controls on the outgoing page so swiping back stays unobstructed.
                 if (!active && !autoShowControls) it.hideController()
+                // The listener only reports changes; a new player or video may leave the
+                // controller as it was.
+                controlsVisible = it.isControllerFullyVisible
             },
             onRelease = {
                 it.visibility = View.INVISIBLE
