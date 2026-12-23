@@ -39,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -62,6 +63,7 @@ fun HomeScreen(
     onShowHistory: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     var input by rememberSaveable { mutableStateOf("") }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
     val scrollState = rememberScrollState()
@@ -71,7 +73,7 @@ fun HomeScreen(
     fun submit() {
         val url = UrlTextParser.firstSupportedUrl(input)
         if (url == null) {
-            error = context.getString(R.string.home_invalid_url)
+            error = resources.getString(R.string.home_invalid_url)
         } else {
             error = null
             onOpen(url)
@@ -186,7 +188,7 @@ fun HomeScreen(
                                 ?.toString()
                             val url = UrlTextParser.firstSupportedUrl(clipboardText)
                             if (url == null) {
-                                error = context.getString(R.string.home_clipboard_no_url)
+                                error = resources.getString(R.string.home_clipboard_no_url)
                             } else {
                                 input = url
                                 error = null
