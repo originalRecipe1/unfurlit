@@ -1,11 +1,13 @@
 package io.github.originalrecipe1.unfurlit.ui.history
 
 import androidx.paging.ItemSnapshotList
+import androidx.paging.LoadState
 import io.github.originalrecipe1.unfurlit.domain.model.HistoryEntry
 import io.github.originalrecipe1.unfurlit.domain.model.HistoryMediaKind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class HistoryItemMetadataTest {
@@ -46,14 +48,10 @@ class HistoryItemMetadataTest {
     @Test
     fun unloadedSlotsUsePendingKeysAndOneContentType() {
         val snapshot = ItemSnapshotList<HistoryListItem>(1, 2, listOf(HistoryListItem.Day(1_000), visit(1)))
-        val accesses = mutableListOf<Int>()
-
         for (index in listOf(0, 3, 4)) {
             assertEquals("pending-$index", snapshot.historyItemKey(index))
             assertEquals("pending", snapshot.historyItemContentType(index))
-            assertNull(snapshot.historyItemOrNull(index) { accesses += it; snapshot[it] })
         }
-        assertEquals(listOf(0, 3, 4), accesses)
         assertEquals("day-1000", snapshot.historyItemKey(1))
         assertEquals("day", snapshot.historyItemContentType(1))
         assertEquals("visit-1", snapshot.historyItemKey(2))
@@ -61,27 +59,27 @@ class HistoryItemMetadataTest {
     }
 
     @Test
-    fun retainedContentCallbacksOnlyAccessIndicesInTheCurrentSnapshot() {
-        val initialItems = listOf(HistoryListItem.Day(1_000)) + (1L..100L).map { visit(it) }
-        val replacements = listOf(emptyList(), listOf(HistoryListItem.Day(2_000), visit(201)))
+    fun rowsLaidOutBeforePagesMovedAreNotCurrent() {
+        val before = ItemSnapshotList<HistoryListItem>(0, 0, (200L downTo 101L).map { visit(it) })
+        // Paging dropped the 50 newest rows and appended 50 older ones: same size, shifted.
+        val after = ItemSnapshotList<HistoryListItem>(0, 0, (150L downTo 51L).map { visit(it) })
 
-        for (replacement in replacements) {
-            var snapshot = ItemSnapshotList<HistoryListItem>(0, 0, initialItems)
-            val accesses = mutableListOf<Int>()
-            val content = { index: Int ->
-                snapshot.historyItemOrNull(index) { accesses += it; snapshot[it] }
-            }
-            assertEquals(initialItems[36], content(36))
-            assertEquals(initialItems[70], content(70))
+        assertTrue(before.isCurrentRow(99, "visit-101"))
+        // The row is still laid out at index 99, where the snapshot now ends with visit 51.
+        assertFalse(after.isCurrentRow(99, "visit-101"))
+        assertTrue(after.isCurrentRow(49, "visit-101"))
+        assertFalse(after.isCurrentRow(100, "visit-101"))
+        assertFalse(after.isCurrentRow(-1, "visit-101"))
+    }
 
-            snapshot = ItemSnapshotList(0, 0, replacement)
-
-            for (index in replacement.size until initialItems.size) assertNull(content(index))
-            assertEquals(listOf(36, 70), accesses)
-            for (index in replacement.indices) assertEquals(replacement[index], content(index))
-            // Valid accesses still reach Paging, including its load-hint side effect.
-            assertEquals(listOf(36, 70) + replacement.indices, accesses)
-        }
+    @Test
+    fun statusRowsAboveTheItemsAreCounted() {
+        val idle = LoadState.NotLoading(endOfPaginationReached = false)
+        val error = LoadState.Error(IllegalStateException())
+        assertEquals(0, historyLeadingItemCount(idle, idle))
+        assertEquals(1, historyLeadingItemCount(error, idle))
+        assertEquals(1, historyLeadingItemCount(idle, LoadState.Loading))
+        assertEquals(2, historyLeadingItemCount(error, error))
     }
 
     private fun visit(id: Long) = HistoryListItem.Visit(

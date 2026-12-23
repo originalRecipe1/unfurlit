@@ -95,6 +95,23 @@ internal fun HistoryScreen(
     }
     var showClearConfirmation by rememberSaveable { mutableStateOf(false) }
     val refresh = entries.loadState.refresh
+    // Paging's load hints come from the rows that are laid out, not from composing them.
+    // After pages are dropped and appended, a row can be recomposed at its old index
+    // before the list finds it again by key. A hint from that index, now near the end,
+    // loads another page, and so on down to the oldest entry.
+    LaunchedEffect(listState, entries) {
+        snapshotFlow {
+            val snapshot = entries.itemSnapshotList
+            val leading = historyLeadingItemCount(entries.loadState.refresh, entries.loadState.prepend)
+            val rows = listState.layoutInfo.visibleItemsInfo.filter { snapshot.isCurrentRow(it.index - leading, it.key) }
+            if (rows.isEmpty()) null else (rows.first().index - leading) to (rows.last().index - leading)
+        }.collect { range ->
+            if (range != null && range.second < entries.itemCount) {
+                entries[range.first]
+                entries[range.second]
+            }
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -140,7 +157,7 @@ internal fun HistoryScreen(
                         key = { index -> entries.itemSnapshotList.historyItemKey(index) },
                         contentType = { index -> entries.itemSnapshotList.historyItemContentType(index) },
                     ) { index ->
-                        when (val item = entries.itemSnapshotList.historyItemOrNull(index) { entries[it] }) {
+                        when (val item = entries.itemSnapshotList.getOrNull(index)) {
                             is HistoryListItem.Day -> HistoryDay(item.timestamp)
                             is HistoryListItem.Visit -> HistoryRow(
                                 entry = item.entry,
@@ -186,11 +203,14 @@ internal fun ItemSnapshotList<HistoryListItem>.historyItemContentType(index: Int
         null -> "pending"
     }
 
-// Preserve Paging's load hints for valid indices without accessing stale layout positions.
-internal inline fun ItemSnapshotList<HistoryListItem>.historyItemOrNull(
-    index: Int,
-    accessItem: (Int) -> HistoryListItem?,
-): HistoryListItem? = if (index in indices) accessItem(index) else null
+/** Whether the laid-out row with [key] is still the item at [index] of this snapshot. */
+internal fun ItemSnapshotList<HistoryListItem>.isCurrentRow(index: Int, key: Any?): Boolean =
+    index in indices && historyItemKey(index) == key
+
+/** The status rows HistoryScreen puts above the history items. */
+internal fun historyLeadingItemCount(refresh: LoadState, prepend: LoadState): Int =
+    (if (refresh is LoadState.Error) 1 else 0) +
+        (if (prepend is LoadState.Loading || prepend is LoadState.Error) 1 else 0)
 
 internal sealed interface HistoryListItem {
     val key: String
