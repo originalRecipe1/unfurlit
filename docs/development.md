@@ -127,7 +127,7 @@ For Android Studio, select the shared **Unfurlit** run configuration, choose one
 more connected devices from the target-device selector, and press **Run**. The
 configuration launches the default activity and does not clear app data.
 
-The normal build downloads the official yt-dlp `2026.11.23` zipimport executable
+The normal build downloads the official yt-dlp `2026.12.12` zipimport executable
 and verifies its pinned SHA-256 before packaging it as an app resource. The app
 then uses that bundled copy through youtubedl-android; it does not fetch or update
 executable code at runtime.
@@ -181,9 +181,9 @@ independent of the build timezone. Submodule files are never modified, and no
 Python packaging backend or wheel download runs during the APK build.
 
 The gallery-dl pin uses its [Codeberg upstream](https://codeberg.org/mikf/gallery-dl).
-The package files at `v1.32.13` (`61070f0`) match the PyPI 1.32.13 wheel;
-[GitHub's tag](https://github.com/mikf/gallery-dl/tree/v1.32.13) (`19a6403`)
-points to different code. The updater's wheel comparison enforces this match.
+The package files at `v1.32.23` (`f99f1cca`) match the PyPI 1.32.23 wheel;
+[GitHub's tag](https://github.com/mikf/gallery-dl/tree/v1.32.23) (`a6084d2`)
+points to a different commit. The updater's wheel comparison enforces this match.
 
 Package data includes `certifi/cacert.pem`, typing markers and urllib3's
 JavaScript helper. LICENSE/NOTICE files are stored under `licenses/<package>/`.
@@ -393,7 +393,7 @@ ui -> domain repository -> MediaExtractor -> yt-dlp adapter
  +-> media viewer -> Media3 + OkHttp / Coil
 ```
 
-`PlaybackSource` carries a URL, request headers, stream type, MIME type, format ID, and temporary scoped playback cookies. `ExtractedMedia.Video` can hold independent video and audio sources, while posts always expose a list of video, image, or audio entries. A separate history repository persists only a safe metadata projection after media is successfully displayed or starts playing. Runtime yt-dlp updating is not called; youtubedl-android `0.18.1` provides the Android/Python integration and yt-dlp `2026.11.23` is pinned separately as the extraction engine.
+`PlaybackSource` carries a URL, request headers, stream type, MIME type, format ID, and temporary scoped playback cookies. `ExtractedMedia.Video` can hold independent video and audio sources, while posts always expose a list of video, image, or audio entries. A separate history repository persists only a safe metadata projection after media is successfully displayed or starts playing. Runtime yt-dlp updating is not called; youtubedl-android `0.18.1` provides the Android/Python integration and yt-dlp `2026.12.12` is pinned separately as the extraction engine.
 
 The app exports yt-dlp's scoped cookies separately from its HTTP headers and
 uses an in-memory cookie jar per video/audio source. Cookie domain, path, secure

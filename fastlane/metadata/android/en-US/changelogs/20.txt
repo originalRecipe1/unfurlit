@@ -1,0 +1,3 @@
+The picture-in-picture and full-screen buttons no longer stay on screen while a video plays untouched.
+Open links in Unfurlit has a new help link for sites that keep opening in another app.
+Update the media extractors to yt-dlp 2026.12.12 and gallery-dl 1.32.23.

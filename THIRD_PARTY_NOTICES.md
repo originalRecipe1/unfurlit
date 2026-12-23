@@ -14,20 +14,20 @@ by `releaseRuntimeClasspath` and the components bundled by youtubedl-android
 | Apache Commons IO | 2.5 (transitive) | Apache-2.0 |
 | JetBrains annotations and JSpecify | transitive | Apache-2.0 |
 | youtubedl-android | 0.18.1 | GPL-3.0 |
-| yt-dlp | 2026.11.23 | Unlicense |
-| yt-dlp-ejs, bundled YouTube JavaScript challenge solver | 0.8.0 | Unlicense |
+| yt-dlp | 2026.12.12 | Unlicense |
+| yt-dlp-ejs, bundled YouTube JavaScript challenge solver | 0.9.0 | Unlicense |
 | astring, bundled in the EJS solver | 1.9.0 | MIT |
-| meriyah, bundled in the EJS solver | 6.1.4 | ISC |
+| meriyah, bundled in the EJS solver | 7.4.2 | ISC |
 | CPython runtime embedded by youtubedl-android | 3.12 | Python-2.0 / PSF-2.0 |
 | QuickJS runtime embedded by youtubedl-android | bundled native runtime | MIT |
 | PyCryptodome embedded in the Python runtime | 3.23.0 | BSD-2-Clause and public-domain portions |
 | Mutagen embedded in the Python runtime | bundled Python package | GPL-2.0-or-later |
-| gallery-dl, in the separately run image engine | 1.32.13 | GPL-2.0-only |
+| gallery-dl, in the separately run image engine | 1.32.23 | GPL-2.0-only |
 | Requests, in the image engine | 2.34.2 | Apache-2.0 |
-| urllib3, in the image engine | 2.8.0 | MIT |
-| idna, in the image engine | 3.20 | BSD-3-Clause |
-| certifi, in the image engine | 2026.7.22 | MPL-2.0 |
-| charset-normalizer, in the image engine | 3.5.1 | MIT |
+| urllib3, in the image engine | 2.8.1 | MIT |
+| idna, in the image engine | 3.22 | BSD-3-Clause |
+| certifi, in the image engine | 2026.11.20 | MPL-2.0 |
+| charset-normalizer, in the image engine | 3.5.3 | MIT |
 | OpenSSL | bundled with the Python runtime | Apache-2.0 |
 | zlib | bundled with the Python runtime | Zlib |
 | libffi | bundled with the Python runtime | MIT |

@@ -106,7 +106,7 @@ See the [1.4.1 handoff record](releases/1.4.1-phone-test.md#apk-handoff-and-publ
 Release APKs use pinned yt-dlp and EJS
 submodules, with the challenge solver built using Node.js 22 and its npm lockfile.
 The exported EJS build directory substitutes integrity-pinned
-`@rollup/wasm-node` 4.52.5 for native Rollup 4.52.5; the submodule stays unchanged.
+`esbuild-wasm` 0.28.2 for native esbuild 0.28.2; the submodule stays unchanged.
 PR CI first builds a debug APK using the official asset, then builds and packages
 the source extractor into the APKs it verifies. Both solver files must match the
 checksum-verified official asset byte for byte, in normal Android CI as well as
@@ -245,7 +245,9 @@ These older build blocks are not in the merged recipe.
 
 ### EJS dependency choice and 1.3.1 validation
 
-EJS uses integrity-pinned `@rollup/wasm-node` 4.52.5 in a copied build tree,
+Up to EJS 0.8.0 the bundler was Rollup, replaced by integrity-pinned
+`@rollup/wasm-node` 4.52.5; from EJS 0.9.0 it is esbuild, replaced by
+integrity-pinned `esbuild-wasm` 0.28.2. Either is used in a copied build tree,
 leaving submodules unchanged. The WASM build dependency is not packaged in the
 APK. The 2026-10-05 source scan passed, but a separate installed-dependency scan
 reported that WASM file; the source scan precedes npm dependency downloads.
