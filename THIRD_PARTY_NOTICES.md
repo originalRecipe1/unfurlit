@@ -9,7 +9,7 @@ by `releaseRuntimeClasspath` and the components bundled by youtubedl-android
 | AndroidX (Activity, AppCompat, Collection, Compose, Core, Lifecycle, Media3, Profile Installer, Saved State, Startup, Tracing and related modules) | resolved by the pinned version catalog / Compose BOM | Apache-2.0 |
 | Kotlin standard library, coroutines, and serialization | resolved transitively; Kotlin 2.2.10 toolchain | Apache-2.0 |
 | Coil | 3.3.0 | Apache-2.0 |
-| OkHttp and Okio | 4.12.0 / transitive | Apache-2.0 |
+| OkHttp and Okio | 5.4.0 / transitive | Apache-2.0 |
 | Jackson annotations, core, and databind | 2.11.1 (transitive) | Apache-2.0 |
 | Apache Commons IO | 2.5 (transitive) | Apache-2.0 |
 | JetBrains annotations and JSpecify | transitive | Apache-2.0 |
