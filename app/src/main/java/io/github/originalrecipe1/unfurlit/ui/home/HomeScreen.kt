@@ -7,6 +7,7 @@ import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -38,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -221,6 +223,7 @@ internal fun OpenLinksDialog(
     val context = LocalContext.current
     var selectedDomains by remember { mutableStateOf<SelectedDomains?>(null) }
     var openedSettings by rememberSaveable { mutableStateOf(false) }
+    var showLinkIssues by rememberSaveable { mutableStateOf(false) }
     // Re-read after the user returns from Settings, and close once a site is on.
     LifecycleResumeEffect(Unit) {
         val domains = readSelectedDomains(context)
@@ -252,6 +255,13 @@ internal fun OpenLinksDialog(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                TextButton(
+                    onClick = { showLinkIssues = true },
+                    contentPadding = PaddingValues(0.dp),
+                    modifier = Modifier.sizeIn(minHeight = 48.dp),
+                ) {
+                    Text(stringResource(R.string.link_issues_entry))
+                }
             }
         },
         confirmButton = {
@@ -273,7 +283,64 @@ internal fun OpenLinksDialog(
             }
         },
     )
+    if (showLinkIssues) {
+        LinkIssuesDialog(onDismissRequest = { showLinkIssues = false })
+    }
 }
+
+/** What to do when links keep opening in another app; the long tail lives in the docs. */
+@Composable
+internal fun LinkIssuesDialog(onDismissRequest: () -> Unit) {
+    val uriHandler = LocalUriHandler.current
+    val context = LocalContext.current
+    AlertDialog(
+        onDismissRequest = onDismissRequest,
+        title = { Text(stringResource(R.string.link_issues_title)) },
+        text = {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                listOf(
+                    R.string.link_issues_other_app_title to R.string.link_issues_other_app_body,
+                    R.string.link_issues_samsung_meta_title to R.string.link_issues_samsung_meta_body,
+                    R.string.link_issues_removed_title to R.string.link_issues_removed_body,
+                ).forEach { (title, body) ->
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            text = stringResource(title),
+                            style = MaterialTheme.typography.titleSmall,
+                        )
+                        Text(
+                            text = stringResource(body),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismissRequest) {
+                Text(stringResource(R.string.close))
+            }
+        },
+        dismissButton = {
+            TextButton(
+                onClick = {
+                    runCatching { uriHandler.openUri(LINK_ISSUES_DOCS_URL) }.onFailure {
+                        Toast.makeText(context, R.string.open_link_failed, Toast.LENGTH_SHORT).show()
+                    }
+                },
+            ) {
+                Text(stringResource(R.string.link_issues_more_help))
+            }
+        },
+    )
+}
+
+private const val LINK_ISSUES_DOCS_URL =
+    "https://github.com/originalRecipe1/unfurlit/blob/main/docs/usage.md#device-specific-issues"
 
 /** The dialog stays open until the user has been to Settings and turned on at least one site. */
 internal fun closesAfterSettings(openedSettings: Boolean, domains: SelectedDomains?): Boolean =
