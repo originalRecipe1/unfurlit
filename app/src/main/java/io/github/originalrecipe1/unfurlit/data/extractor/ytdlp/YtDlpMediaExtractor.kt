@@ -162,7 +162,14 @@ class YtDlpMediaExtractor(
             // Some public videos ask the default clients to sign in but still play
             // through YouTube's embedded player. Retain defaults for non-embeddable videos.
             // Accept an extra player request per YouTube extraction to avoid a full retry.
-            addOption("--extractor-args", "youtube:player_client=default,web_embedded")
+            // For players with the 8-digit signature timestamp, yt-dlp 2026.12.12 defaults
+            // to the "tcl" player build, which the bundled QuickJS takes about 6 s longer
+            // to solve than the build used before. The embed build is the smallest one
+            // that returns the same formats. "default" keeps yt-dlp's other choices.
+            addOption(
+                "--extractor-args",
+                "youtube:player_client=default,web_embedded;player_js_variant=default,001>embed_tcl",
+            )
             addCommands(
                 metadataLimits(
                     "title" to SHORT_METADATA_PATTERN,
