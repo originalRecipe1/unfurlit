@@ -27,7 +27,6 @@ import java.util.zip.ZipFile
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
 
@@ -204,7 +203,9 @@ val preparePinnedGalleryDl by tasks.registering(PreparePinnedGalleryDl::class) {
 
 android {
     namespace = "io.github.originalrecipe1.unfurlit"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "io.github.originalrecipe1.unfurlit"
@@ -294,18 +295,22 @@ android {
     }
 
     sourceSets.named("main") {
-        res.srcDir(generatedYtDlpResources)
+        // A plain directory: AGP 9 rejects providers here. preBuild below fills it.
+        res.srcDir(generatedYtDlpResources.get().asFile)
     }
     // Playback timing logs (and the codec override LivePlaybackTest uses) for debuggable builds only.
     sourceSets.matching { it.name == "debug" || it.name == "linkCheck" }.configureEach {
         java.srcDir("src/playbackDiagnostics/java")
+        kotlin.srcDir("src/playbackDiagnostics/java")
     }
     sourceSets.matching { it.name == "release" || it.name == "localRelease" }.configureEach {
         java.srcDir("src/noPlaybackDiagnostics/java")
+        kotlin.srcDir("src/noPlaybackDiagnostics/java")
     }
     // The live test links and their parser, used by SocialLinksTest and the linkCheck build.
     sourceSets.matching { it.name == "androidTest" || it.name == "linkCheck" }.configureEach {
         java.srcDir("src/socialLinks/java")
+        kotlin.srcDir("src/socialLinks/java")
         assets.srcDir("src/socialLinks/assets")
     }
 
