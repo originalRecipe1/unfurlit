@@ -3,8 +3,10 @@ package io.github.originalrecipe1.unfurlit.ui.player
 import java.io.IOException
 import java.net.ProtocolException
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.reflect.KClass
 import okhttp3.Call
 import okhttp3.Callback
+import okhttp3.EventListener
 import okhttp3.HttpUrl
 import okhttp3.Request
 import okhttp3.Response
@@ -79,6 +81,18 @@ internal class GoogleVideoRangeCalls(
 
         override fun clone(): Call = RangedCall(request, start)
 
+        // OkHttp 5 members. Tags and listeners belong to the first range's call; later
+        // ranges are separate calls made while the body is read.
+        override fun addEventListener(eventListener: EventListener) = first.addEventListener(eventListener)
+
+        override fun <T : Any> tag(type: KClass<T>): T? = first.tag(type)
+
+        override fun <T> tag(type: Class<out T>): T? = first.tag(type)
+
+        override fun <T : Any> tag(type: KClass<T>, computeIfAbsent: () -> T): T = first.tag(type, computeIfAbsent)
+
+        override fun <T : Any> tag(type: Class<T>, computeIfAbsent: () -> T): T = first.tag(type, computeIfAbsent)
+
         /**
          * A 200 means the server ignored the range and sends the whole file: the player
          * streams it as before. Errors, a 416 at the end included, also reach it unchanged.
@@ -91,7 +105,7 @@ internal class GoogleVideoRangeCalls(
             }
             val total = range.total
             val body = Ranges(response, range).buffer()
-                .asResponseBody(response.body?.contentType(), total?.minus(start) ?: -1)
+                .asResponseBody(response.body.contentType(), total?.minus(start) ?: -1)
             return response.newBuilder()
                 .request(request)
                 .apply {
@@ -117,7 +131,7 @@ internal class GoogleVideoRangeCalls(
 
             override fun read(sink: Buffer, byteCount: Long): Long {
                 while (true) {
-                    val read = response.body!!.source().read(sink, byteCount)
+                    val read = response.body.source().read(sink, byteCount)
                     if (read != -1L) return read.also { position += it }
                     response.close()
                     if (position == rangeStart) throw ProtocolException("Empty range at byte $position")
@@ -147,7 +161,7 @@ internal class GoogleVideoRangeCalls(
                     // The server stopped honouring ranges: the rest of its whole file.
                     next.code == 200 -> {
                         try {
-                            next.body!!.source().skip(position)
+                            next.body.source().skip(position)
                         } catch (error: IOException) {
                             next.close()
                             throw error
@@ -167,7 +181,7 @@ internal class GoogleVideoRangeCalls(
                 return true
             }
 
-            override fun timeout(): Timeout = response.body!!.source().timeout()
+            override fun timeout(): Timeout = response.body.source().timeout()
 
             override fun close() = response.close()
         }
